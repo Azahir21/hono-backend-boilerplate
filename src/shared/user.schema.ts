@@ -6,9 +6,13 @@ export const UserSchema = z.object({
   email: z.string().email(),
   password: z.string(),
   role: z.string(),
-  createdAt: z.string().datetime(),
-  updatedAt: z.string().datetime(),
-  deletedAt: z.string().datetime().nullable().optional(),
+  createdAt: z.date().transform((val) => val.toISOString()),
+  updatedAt: z.date().transform((val) => val.toISOString()),
+  deletedAt: z
+    .date()
+    .transform((val) => val.toISOString())
+    .nullable()
+    .optional(),
 });
 
 export const PublicUserSchema = UserSchema.omit({

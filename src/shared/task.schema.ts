@@ -6,6 +6,6 @@ export const TaskSchema = z.object({
   description: z.string().nullable().optional(),
   status: z.enum(["todo", "in-progress", "done"]),
   userId: z.number().int(),
-  createdAt: z.string().datetime(),
-  updatedAt: z.string().datetime(),
+  createdAt: z.date().transform((val) => val.toISOString()),
+  updatedAt: z.date().transform((val) => val.toISOString()),
 });
