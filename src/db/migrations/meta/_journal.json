@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1762664847792,
+      "tag": "0000_stale_ted_forrester",
+      "breakpoints": true
+    }
+  ]
+}
