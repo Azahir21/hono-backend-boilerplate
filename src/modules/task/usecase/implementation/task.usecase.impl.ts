@@ -3,6 +3,7 @@ import type { TaskUsecase } from "../task.usecase";
 import type { UnitOfWork } from "../../../../utils/unit-of-work";
 import { TaskRepositoryImpl } from "../../repository/implementation/task.repository.impl";
 import type { PostgresJsDatabase } from "drizzle-orm/postgres-js";
+import { NotFoundError, BadRequestError } from "../../../../utils/error.helper";
 
 export class TaskUsecaseImpl implements TaskUsecase {
   constructor(private unitOfWork: UnitOfWork) {}
@@ -22,7 +23,7 @@ export class TaskUsecaseImpl implements TaskUsecase {
     const taskRepository = new TaskRepositoryImpl(); // Use global db for read-only
     const task = await taskRepository.findById(id);
     if (!task) {
-      throw new Error("Task not found");
+      throw new NotFoundError("Task not found");
     }
     return task;
   }
@@ -35,9 +36,16 @@ export class TaskUsecaseImpl implements TaskUsecase {
   async updateTask(id: number, taskData: Partial<NewTask>): Promise<Task> {
     return this.unitOfWork.transaction(async (tx: PostgresJsDatabase) => {
       const taskRepository = new TaskRepositoryImpl(tx);
+      
+      // Check if task exists first
+      const existingTask = await taskRepository.findById(id);
+      if (!existingTask) {
+        throw new NotFoundError("Task not found");
+      }
+      
       const updatedTask = await taskRepository.update(id, taskData);
       if (!updatedTask) {
-        throw new Error("Task not found or could not be updated");
+        throw new BadRequestError("Task could not be updated");
       }
       return updatedTask;
     });
@@ -46,6 +54,13 @@ export class TaskUsecaseImpl implements TaskUsecase {
   async deleteTask(id: number): Promise<void> {
     return this.unitOfWork.transaction(async (tx: PostgresJsDatabase) => {
       const taskRepository = new TaskRepositoryImpl(tx);
+      
+      // Check if task exists first
+      const existingTask = await taskRepository.findById(id);
+      if (!existingTask) {
+        throw new NotFoundError("Task not found");
+      }
+      
       await taskRepository.delete(id);
     });
   }

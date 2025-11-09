@@ -6,6 +6,7 @@ import { PublicUserSchema } from "../../../../shared/user.schema";
 import type { UnitOfWork } from "../../../../utils/unit-of-work";
 import { UserRepositoryImpl } from "../../repository/implementation/user.repository.impl";
 import type { PostgresJsDatabase } from "drizzle-orm/postgres-js";
+import { ConflictError, UnauthorizedError, NotFoundError } from "../../../../utils/error.helper";
 
 export class UserUsecaseImpl implements UserUsecase {
   constructor(private unitOfWork: UnitOfWork) {}
@@ -17,12 +18,12 @@ export class UserUsecaseImpl implements UserUsecase {
 
       const existingUserByUsername = await userRepository.findByUsername(username);
       if (existingUserByUsername) {
-        throw new Error("Username already exists");
+        throw new ConflictError("Username already exists");
       }
 
       const existingUserByEmail = await userRepository.findByEmail(email);
       if (existingUserByEmail) {
-        throw new Error("Email already exists");
+        throw new ConflictError("Email already exists");
       }
 
       const hashedPassword = await hashPassword(password);
@@ -56,12 +57,12 @@ export class UserUsecaseImpl implements UserUsecase {
 
     const user = await userRepository.findByUsername(username);
     if (!user) {
-      throw new Error("Invalid credentials");
+      throw new UnauthorizedError("Invalid username or password");
     }
 
     const isPasswordValid = await comparePassword(password, user.password);
     if (!isPasswordValid) {
-      throw new Error("Invalid credentials");
+      throw new UnauthorizedError("Invalid username or password");
     }
 
     const token = await generateToken({
@@ -80,7 +81,7 @@ export class UserUsecaseImpl implements UserUsecase {
     const userRepository = new UserRepositoryImpl(); // Use global db for read-only
     const user = await userRepository.findById(userId);
     if (!user) {
-      throw new Error("User not found");
+      throw new NotFoundError("User not found");
     }
     return user;
   }
