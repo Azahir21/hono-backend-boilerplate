@@ -23,7 +23,9 @@ export class ConsoleLogger implements Logger {
   private log(level: LogLevel, message: string, ...args: any[]): void {
     if (level >= this.logLevel) {
       const timestamp = new Date().toISOString();
-      const formattedMessage = `[${timestamp}] [${LogLevel[level]}] ${message}`;
+      const levelName = LogLevel[level].padEnd(5, ' ');
+      const formattedMessage = `[${timestamp}] [${levelName}] ${message}`;
+      
       switch (level) {
         case LogLevel.DEBUG:
           console.debug(formattedMessage, ...args);
@@ -36,6 +38,16 @@ export class ConsoleLogger implements Logger {
           break;
         case LogLevel.ERROR:
           console.error(formattedMessage, ...args);
+          // Print stack trace if error object is provided
+          if (args.length > 0) {
+            args.forEach(arg => {
+              if (arg instanceof Error && arg.stack) {
+                console.error(arg.stack);
+              } else if (typeof arg === 'object') {
+                console.error(JSON.stringify(arg, null, 2));
+              }
+            });
+          }
           break;
       }
     }

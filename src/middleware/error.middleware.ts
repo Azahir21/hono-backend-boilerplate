@@ -7,10 +7,21 @@ export const errorMiddleware: MiddlewareHandler<Env> = async (c: Context<Env>, n
     await next();
   } catch (err: any) {
     const logger = c.get("logger");
-    logger.error("An error occurred:", err);
+    const method = c.req.method;
+    const path = c.req.path;
+    
+    // Log detailed error information
+    logger.error(`❌ Error in ${method} ${path}:`, err);
 
     if (err instanceof ZodError) {
-      const zodError = err as ZodError; 
+      const zodError = err as ZodError;
+      logger.warn(`Validation error on ${method} ${path}`, {
+        errors: zodError.issues.map((e: ZodIssue) => ({
+          path: e.path.join("."),
+          message: e.message,
+        })),
+      });
+      
       return c.json(
         {
           success: false,
@@ -22,6 +33,11 @@ export const errorMiddleware: MiddlewareHandler<Env> = async (c: Context<Env>, n
         },
         400
       );
+    }
+
+    // Log the full error for debugging
+    if (err.stack) {
+      logger.error("Stack trace:", err.stack);
     }
 
     return c.json(
