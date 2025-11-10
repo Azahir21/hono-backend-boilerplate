@@ -2,7 +2,7 @@ import type { LoginRequest, RegisterRequest } from "../../../auth/auth.types";
 import type { UserUsecase, AuthResponse } from "../user.usecase";
 import { hashPassword, comparePassword, generateToken } from "../../../../utils/jwt.helper";
 import type { User } from "../../../../db/schemas/user";
-import { PublicUserSchema } from "../../../../shared/user.schema";
+import { PublicUserSchema } from "../../../../shared/entities/user.schema";
 import type { UnitOfWork } from "../../../../utils/unit-of-work";
 import { UserRepositoryImpl } from "../../repository/implementation/user.repository.impl";
 import type { PostgresJsDatabase } from "drizzle-orm/postgres-js";

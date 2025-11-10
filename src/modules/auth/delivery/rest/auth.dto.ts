@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { PublicUserSchema, UserSchema } from "../../../../shared/user.schema";
+import { PublicUserSchema, UserSchema } from "../../../../shared/entities/user.schema";
 
 export const registerSchema = z.object({
   username: z.string().min(3).max(50),

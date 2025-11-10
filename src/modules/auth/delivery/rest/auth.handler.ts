@@ -4,7 +4,7 @@ import { UserUsecaseImpl } from "../../../user/usecase/implementation/user.useca
 import type { Env } from "../../../../context";
 import { DrizzleUnitOfWork } from "../../../../utils/unit-of-work";
 import { client } from "../../../../db";
-import { PublicUserSchema } from "../../../../shared/user.schema";
+import { PublicUserSchema } from "../../../../shared/entities/user.schema";
 
 const unitOfWork = new DrizzleUnitOfWork(client);
 const userUsecase = new UserUsecaseImpl(unitOfWork);

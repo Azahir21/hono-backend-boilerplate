@@ -8,7 +8,7 @@ import { ErrorResponseSchema, StandardSuccessResponseSchema } from "../../../../
 import { adminMiddleware } from "../../../../plugins/authorization";
 import type { Env } from "../../../../context";
 import { createRoute, OpenAPIHono } from "@hono/zod-openapi";
-import { PublicUserSchema } from "../../../../shared/user.schema";
+import { PublicUserSchema } from "../../../../shared/entities/user.schema";
 import {
   registerHandler,
   loginHandler,

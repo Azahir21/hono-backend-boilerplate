@@ -7,7 +7,7 @@ import {
   StandardSuccessResponseSchema,
 } from "../../../../shared/api.shared.schema";
 import { createTaskSchema, updateTaskSchema } from "./task.dto";
-import { TaskSchema } from "../../../../shared/task.schema";
+import { TaskSchema } from "../../../../shared/entities/task.schema";
 import {
   createTaskHandler,
   getTaskByIdHandler,
@@ -88,7 +88,7 @@ const getTaskByIdRoute = createRoute({
       content: {
         "application/json": {
           schema: StandardSuccessResponseSchema.extend({
-            data: TaskSchema,
+            data: TaskSchema.optional(),
           }),
         },
       },

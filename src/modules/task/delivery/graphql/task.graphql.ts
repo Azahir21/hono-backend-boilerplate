@@ -7,7 +7,7 @@ import {
 } from "graphql";
 import type { TaskUsecase } from "../../usecase/task.usecase";
 import type { Task } from "../../../../db/schemas/task";
-import { TaskSchema } from "../../../../shared/task.schema"; 
+import { TaskSchema } from "../../../../shared/entities/task.schema"; 
 
 export const TaskType = new GraphQLObjectType({
   name: "Task",

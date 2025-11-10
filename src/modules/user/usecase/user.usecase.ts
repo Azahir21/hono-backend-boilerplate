@@ -1,6 +1,6 @@
 import type { LoginRequest, RegisterRequest } from "../../auth/auth.types";
 import type { User } from "../../../db/schemas/user";
-import type { PublicUser } from "../../../shared/user.schema";
+import type { PublicUser } from "../../../shared/entities/user.schema";
 
 export type AuthResponse = {
   token: string;
